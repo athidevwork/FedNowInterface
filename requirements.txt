@@ -1,0 +1,31 @@
+Create a new java springboot application which will support restful calls with
+spring controller and jersey resource to handle calls to fednow service.
+This application will primarily use MQ for handling the messages. Will need
+a local in memory way to test the publish and consuming of messages. Will use
+H2 to create and save the data in tables. We will have some datq in data.sql
+and will have to save the schema in schema.sql for tables to be created.
+We will have to save the keys between the two applications to be save into
+memory and database. will need in memory class to handle the key details.
+Application will do a health check to fednow service using admi.004 ping
+message and save the healthcheck status to a table.
+will create tests to test all the methods.
+application will also verify the signed messages dropped in the queue once we
+receive it. any outgoing messages with be signed also by local key. we will
+create test keys to test this feature. we will be having many active keys to
+sign the message at a time. so we wil have to maintain the keys in memory and
+also in the database to handle that. we will save the local key to the same
+memory to track expiry and send a new key before 30 days of certificate expiry.
+Application will do a GetallactiveFedNowKeys message at 6:30 pm everyday to
+refresh the keys for local and fedNow
+Healthcheck will be done every minute to FedNow Service
+
+Controller & a resource will have methods to call these functions, namely
+1. Publish GetAllActiveFedNowKeys Request message
+2. Consume GetAllActiveFedNowKeys Response message
+3. FedNowKeyExchange Request with KeyAddition and KeyRevocation operations requests
+4. FedNowKeyExchange Request with KeyAddition and KeyRevocation operations responses
+5. Send a ping message
+6. Response for a ping response
+7. Handle a pacs.009 message 
+8. Create a camt.060 request
+9. Consume a camt.052 response

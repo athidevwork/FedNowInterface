@@ -1,0 +1,123 @@
+# Default (base) configuration
+spring:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  datasource:
+    url: jdbc:h2:mem:fednowdb;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ""
+    platform: h2
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  activemq:
+    broker-url: tcp://localhost:61616
+    user: admin
+    password: admin
+    in-memory: false
+    pooled: true
+    packages:
+      trust-all: true
+  mail:
+    host: smtp.example.com
+    port: 587
+    username: your_username
+    password: your_password
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+  jersey:
+    application-path: /api/jersey
+fednow:
+  alert:
+    email: athiyamanm@gmail.com
+
+# --- Local environment ---
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:h2:mem:fednowdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  mail:
+    host: smtp.mailtrap.io
+    port: 2525
+    username: local_user
+    password: local_pass
+  activemq:
+    broker-url: vm://localhost
+    in-memory: true
+    packages:
+      trust-all: true
+fednow:
+  alert:
+    email: athiyamanm@gmail.com
+
+# --- Dev environment ---
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:postgresql://dev-db-host/fednow
+    username: dev_user
+    password: dev_pass
+  mail:
+    host: smtp.devmail.com
+    port: 587
+    username: dev_user
+    password: dev_pass
+fednow:
+  alert:
+    email: dev-alerts@yourorg.com
+
+# --- QE environment ---
+---
+spring:
+  config:
+    activate:
+      on-profile: qe
+  datasource:
+    url: jdbc:postgresql://qe-db-host/fednow
+    username: qe_user
+    password: qe_pass
+  mail:
+    host: smtp.qemail.com
+    port: 587
+    username: qe_user
+    password: qe_pass
+fednow:
+  alert:
+    email: qe-alerts@yourorg.com
+
+# --- Test environment (for integration tests) ---
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    url: jdbc:h2:mem:fednowdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  mail:
+    host: smtp.mailtrap.io
+    port: 2525
+    username: test_user
+    password: test_pass
+  activemq:
+    broker-url: vm://localhost
+    in-memory: true
+    packages:
+      trust-all: true
+fednow:
+  alert:
+    email: test-alerts@yourorg.com
